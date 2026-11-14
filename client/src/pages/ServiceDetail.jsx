@@ -1,19 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Package,
-  Layers,
-  Sparkles,
-  ArrowUpRight,
-  ShieldCheck,
-  Clock,
-  Laptop,
-} from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { presets } from '@/styles/presets';
 import { SERVICES, API_BASE_URL } from '@/lib/constants';
 
@@ -71,9 +61,9 @@ export function ServiceDetail() {
         <div className="mb-6">
           <Link
             to="/servicios"
-            className="inline-flex items-center gap-2 text-xs font-mono text-teal-300 hover:text-teal-200 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-teal-300 hover:text-gold-300 transition-colors group"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <Icon name="flecha-izquierda" variant="Blue" hoverVariant="Gold" className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
             <span>Volver al catálogo completo</span>
           </Link>
         </div>
@@ -81,20 +71,26 @@ export function ServiceDetail() {
         {/* Cabecera del Servicio */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
           <div className="lg:col-span-2">
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <Badge variant="teal">{service.categoryName || service.category || 'Servicio Especializado'}</Badge>
-              {service.badge && <Badge variant="gold">{service.badge}</Badge>}
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono text-bone-300 glass border border-white/10">
-                <Laptop className="w-3 h-3 text-teal-400" />
-                <span className="capitalize">{service.modality || 'Remoto / Híbrido'}</span>
-              </span>
+            <div className="flex items-start gap-4 mb-4">
+              <div className="w-14 h-14 rounded-2xl bg-navy-950/80 border border-gold-400/30 flex items-center justify-center shrink-0">
+                <Icon name={service.slug} variant="Gold" hoverVariant="Blue" className="w-8 h-8" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <Badge variant="teal">{service.categoryName || service.category || 'Servicio Especializado'}</Badge>
+                  {service.badge && <Badge variant="gold">{service.badge}</Badge>}
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono text-bone-300 glass border border-white/10">
+                    <Icon name="categoria-tecnologia" variant="Blue" className="w-3 h-3" />
+                    <span className="capitalize">{service.modality || 'Remoto / Híbrido'}</span>
+                  </span>
+                </div>
+                <h1 className="font-display font-bold text-3xl sm:text-4xl text-bone-50 leading-tight">
+                  {service.name}
+                </h1>
+              </div>
             </div>
 
-            <h1 className="font-display font-bold text-3xl sm:text-4xl text-bone-50 leading-tight mb-4">
-              {service.name}
-            </h1>
-
-            <p className="text-lg text-bone-200 leading-relaxed">
+            <p className="text-lg text-bone-200 leading-relaxed mt-4">
               {service.summary}
             </p>
           </div>
@@ -103,7 +99,7 @@ export function ServiceDetail() {
           <div className="lg:col-span-1">
             <Card variant="featured" className="p-6 sticky top-24">
               <div className="flex items-center gap-2 text-gold-400 text-xs font-mono uppercase tracking-wider mb-2">
-                <Sparkles className="w-4 h-4" />
+                <Icon name="estrella" variant="Gold" className="w-4 h-4" />
                 <span>Atención Personalizada</span>
               </div>
               <h3 className="font-display font-bold text-xl text-bone-50 mb-2">
@@ -118,7 +114,7 @@ export function ServiceDetail() {
                   variant="primary"
                   size="lg"
                   className="w-full text-sm font-semibold"
-                  iconRight={<ArrowUpRight className="w-4 h-4" />}
+                  iconRight={<Icon name="flecha-diagonal" variant="Dark" className="w-4 h-4" />}
                 >
                   Solicitar cotización
                 </Button>
@@ -137,7 +133,7 @@ export function ServiceDetail() {
           <div className="lg:col-span-2 space-y-8">
             <Card variant="default" className="p-8">
               <h2 className="font-display font-bold text-xl text-bone-50 mb-4 flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-teal-400" />
+                <Icon name="categoria-seguridad" variant="Blue" className="w-5 h-5" />
                 <span>Alcance y Metodología</span>
               </h2>
               <div className="text-bone-300 text-sm leading-relaxed space-y-4">
@@ -151,7 +147,7 @@ export function ServiceDetail() {
             {/* Beneficios */}
             <Card variant="default" className="p-8">
               <h3 className="font-display font-bold text-lg text-bone-50 mb-4 flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-gold-400" />
+                <Icon name="check" variant="Gold" className="w-5 h-5" />
                 <span>Beneficios Clave para tu Organización</span>
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-bone-200">
@@ -179,7 +175,7 @@ export function ServiceDetail() {
           <div className="lg:col-span-1 space-y-6">
             <Card variant="default" className="p-6">
               <div className="flex items-center gap-2 text-teal-300 text-xs font-mono uppercase mb-3">
-                <Package className="w-4 h-4" />
+                <Icon name="check" variant="Blue" className="w-4 h-4" />
                 <span>Entregables Formales</span>
               </div>
               <ul className="space-y-2.5 text-xs text-bone-300">

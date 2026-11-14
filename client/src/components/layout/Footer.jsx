@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Clock, ArrowUpRight } from 'lucide-react';
+import { Icon } from '@/components/ui/Icon';
 import { SITE_CONFIG, CONTACT_INFO, SOCIAL_LINKS, NAV_LINKS, SERVICE_CATEGORIES } from '@/lib/constants';
 
 export function Footer() {
@@ -50,10 +50,10 @@ export function Footer() {
                 <li key={cat.id}>
                   <Link
                     to={`/servicios?categoria=${cat.slug}`}
-                    className="text-bone-300 hover:text-teal-300 transition-colors flex items-center gap-1 group"
+                    className="text-bone-300 hover:text-teal-300 transition-colors flex items-center gap-1.5 group"
                   >
                     <span>{cat.name}</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-teal-300" />
+                    <Icon name="ui-flecha-diagonal" variant="Blue" className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                 </li>
               ))}
@@ -86,11 +86,11 @@ export function Footer() {
             </h4>
             <ul className="space-y-3 text-sm text-bone-300">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+                <Icon name="contacto-ubicacion" variant="Gold" hoverVariant="Blue" className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{CONTACT_INFO.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-gold-400 shrink-0" />
+                <Icon name="contacto-telefono" variant="Gold" hoverVariant="Blue" className="w-4 h-4 shrink-0" />
                 <a
                   href={`tel:${CONTACT_INFO.phone}`}
                   className="hover:text-bone-50 transition-colors"
@@ -99,7 +99,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-gold-400 shrink-0" />
+                <Icon name="contacto-correo" variant="Gold" hoverVariant="Blue" className="w-4 h-4 shrink-0" />
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
                   className="hover:text-bone-50 transition-colors"
@@ -108,12 +108,12 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-xs text-bone-400">
-                <Clock className="w-3.5 h-3.5 text-teal-400 shrink-0 mt-0.5" />
+                <Icon name="contacto-horario" variant="Gold" hoverVariant="Blue" className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                 <span>{CONTACT_INFO.schedule}</span>
               </li>
             </ul>
 
-            {/* Iconos de Redes Sociales */}
+            {/* Iconos Físicos de Redes Sociales con Hover a Dorado */}
             <div className="flex flex-wrap items-center gap-2 mt-5">
               {Object.entries(SOCIAL_LINKS).map(([key, social]) => (
                 <a
@@ -121,11 +121,11 @@ export function Footer() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-lg glass flex items-center justify-center text-bone-300 hover:text-gold-300 hover:border-gold-400/40 transition-colors text-xs font-semibold"
+                  className="w-8 h-8 rounded-lg glass flex items-center justify-center text-bone-300 hover:border-gold-400/40 hover:bg-gold-400/10 transition-all group"
                   title={social.name}
                   aria-label={social.name}
                 >
-                  {social.name.substring(0, 2).toUpperCase()}
+                  <Icon name={key} variant="Light" hoverVariant="Gold" className="w-4 h-4 group-hover:scale-110 transition-transform" />
                 </a>
               ))}
             </div>
@@ -146,7 +146,8 @@ export function Footer() {
               Buzón de sugerencias
             </Link>
             <span>&bull;</span>
-            <Link to="/acceso" className="hover:text-gold-300 transition-colors flex items-center gap-1">
+            <Link to="/acceso" className="hover:text-gold-300 transition-colors flex items-center gap-1.5">
+              <Icon name="candado-privado" variant="Gold" className="w-3.5 h-3.5" />
               <span>Panel Métricas</span>
             </Link>
           </div>

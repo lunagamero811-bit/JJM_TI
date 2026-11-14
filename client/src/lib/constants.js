@@ -51,11 +51,6 @@ export const SOCIAL_LINKS = {
     url: 'https://tiktok.com/@jjm_tecnologias',
     handle: '@jjm_tecnologias',
   },
-  wechat: {
-    name: 'WeChat',
-    url: '#wechat-modal',
-    handle: 'JJM_Tecnologias_MX',
-  },
   whatsapp: {
     name: 'WhatsApp',
     url: CONTACT_INFO.whatsappUrl,
@@ -73,12 +68,12 @@ export const SERVICE_CATEGORIES = [
 ];
 
 export const NAV_LINKS = [
-  { label: 'Inicio', path: '/' },
-  { label: 'Quiénes somos', path: '/quienes-somos' },
-  { label: 'Productos y servicios', path: '/servicios' },
-  { label: 'Clientes y alianzas', path: '/clientes' },
-  { label: 'Publicaciones', path: '/publicaciones' },
-  { label: 'Contacto', path: '/contacto' },
+  { label: 'Inicio', shortLabel: 'Inicio', path: '/', icon: 'ui-home' },
+  { label: 'Quiénes somos', shortLabel: 'Nosotros', path: '/quienes-somos', icon: 'ui-usuario' },
+  { label: 'Productos y servicios', shortLabel: 'Servicios', path: '/servicios', icon: 'categoria-tecnologia' },
+  { label: 'Clientes y alianzas', shortLabel: 'Clientes', path: '/clientes', icon: 'cert-cmmi' },
+  { label: 'Publicaciones', shortLabel: 'Publicaciones', path: '/publicaciones', icon: 'metricas-paginas' },
+  { label: 'Contacto', shortLabel: 'Contacto', path: '/contacto', icon: 'contacto-chat' },
 ];
 
 export const API_CONFIG = {

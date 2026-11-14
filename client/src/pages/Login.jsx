@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Lock, Mail, Key, ShieldCheck, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { Icon } from '@/components/ui/Icon';
 import { presets } from '@/styles/presets';
 import { API_BASE_URL } from '@/lib/constants';
 
@@ -11,15 +11,9 @@ export function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-
-  // Relleno rápido para pruebas del equipo
-  const fillDemoCredentials = () => {
-    setEmail('admin@jjm.com.mx');
-    setPassword('Admin123!*');
-    setError(null);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -31,7 +25,7 @@ export function Login() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'omit',
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim(), password }),
       });
 
       const data = await response.json();
@@ -50,7 +44,11 @@ export function Login() {
       navigate('/publicaciones/panel');
     } catch (err) {
       console.error('Error al iniciar sesión:', err);
-      setError(err.message || 'No se pudo conectar con el servidor');
+      if (err.name === 'TypeError' && err.message.includes('fetch')) {
+        setError('No se pudo establecer conexión con el servidor backend (puerto 3000). Asegúrate de que el servidor esté activo.');
+      } else {
+        setError(err.message || 'Credenciales incorrectas');
+      }
     } finally {
       setLoading(false);
     }
@@ -63,7 +61,7 @@ export function Login() {
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-brand p-[1px] shadow-glow-gold mb-4">
             <div className="w-full h-full bg-navy-950 rounded-[15px] flex items-center justify-center">
-              <Lock className="w-5 h-5 text-gold-400" />
+              <Icon name="candado" variant="Gold" className="w-6 h-6" />
             </div>
           </div>
           <span className="block text-xs uppercase font-mono tracking-widest text-teal-300 mb-1">
@@ -81,7 +79,7 @@ export function Login() {
         <Card variant="featured" className="p-6 sm:p-8">
           {error && (
             <div className="mb-6 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-3 text-red-300 text-xs animate-fade-up">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+              <Icon name="alerta" variant="Light" className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
@@ -94,10 +92,12 @@ export function Login() {
               <div className="relative">
                 <Input
                   type="email"
+                  name="email"
+                  autoComplete="username"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@jjm.com.mx"
+                  placeholder="ejemplo@empresa.com"
                   disabled={loading}
                 />
               </div>
@@ -109,12 +109,30 @@ export function Login() {
               </label>
               <div className="relative">
                 <Input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   disabled={loading}
+                  iconRight={
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      className="p-1 rounded-lg text-teal-300 hover:text-gold-300 transition-colors focus:outline-none focus:ring-1 focus:ring-teal-400/40"
+                      title={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
+                      aria-label={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
+                    >
+                      <Icon
+                        name={showPassword ? 'ui-ojo-abierto' : 'ui-ojo-tachado'}
+                        variant={showPassword ? 'Gold' : 'Blue'}
+                        hoverVariant="Gold"
+                        className="w-4 h-4"
+                      />
+                    </button>
+                  }
                 />
               </div>
             </div>
@@ -125,33 +143,22 @@ export function Login() {
               size="lg"
               className="w-full mt-2"
               disabled={loading}
-              icon={loading ? null : <ShieldCheck className="w-4 h-4 text-navy-950" />}
-              iconRight={loading ? null : <ArrowRight className="w-4 h-4" />}
+              icon={loading ? null : <Icon name="categoria-seguridad" variant="Dark" className="w-4 h-4" />}
+              iconRight={loading ? null : <Icon name="flecha-derecha" variant="Dark" className="w-4 h-4" />}
             >
               {loading ? 'Validando credenciales...' : 'Ingresar al panel'}
             </Button>
           </form>
-
-          {/* Acceso Rápido para Pruebas Internas */}
-          <div className="mt-6 pt-5 border-t border-white/10 text-center">
-            <button
-              type="button"
-              onClick={fillDemoCredentials}
-              className="inline-flex items-center gap-1.5 text-xs text-teal-300/80 hover:text-teal-300 transition-colors"
-            >
-              <Sparkles className="w-3 h-3 text-gold-400" />
-              <span>Autocompletar credenciales de prueba</span>
-            </button>
-          </div>
         </Card>
 
         {/* Enlace de regreso */}
         <div className="mt-6 text-center">
           <Link
             to="/"
-            className="text-xs text-bone-400 hover:text-bone-200 transition-colors font-mono"
+            className="inline-flex items-center gap-1.5 text-xs text-bone-400 hover:text-gold-300 transition-colors font-mono group"
           >
-            &larr; Volver al sitio público
+            <Icon name="flecha-izquierda" variant="Blue" hoverVariant="Gold" className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+            <span>Volver al sitio público</span>
           </Link>
         </div>
       </div>

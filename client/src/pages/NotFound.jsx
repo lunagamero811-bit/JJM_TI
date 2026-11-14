@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
-import { ArrowLeft, Home as HomeIcon } from 'lucide-react';
+import { Icon } from '@/components/ui/Icon';
 
 export function NotFound() {
   return (
@@ -17,7 +17,7 @@ export function NotFound() {
           La ruta a la que intentas acceder no existe o fue reubicada en el nuevo diseño de la plataforma.
         </p>
         <Link to="/">
-          <Button variant="primary" size="md" icon={<HomeIcon className="w-4 h-4 text-navy-950" />}>
+          <Button variant="primary" size="md" icon={<Icon name="flecha-izquierda" variant="Dark" className="w-4 h-4" />}>
             Volver a la Página Principal
           </Button>
         </Link>

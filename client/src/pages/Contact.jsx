@@ -5,9 +5,9 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
+import { Icon } from '@/components/ui/Icon';
 import { presets } from '@/styles/presets';
 import { CONTACT_INFO, SOCIAL_LINKS, SERVICES, API_BASE_URL } from '@/lib/constants';
-import { Mail, Phone, MapPin, Clock, Send, MessageSquare, CheckCircle2, Sparkles, AlertCircle } from 'lucide-react';
 
 export function Contact() {
   const [searchParams] = useSearchParams();
@@ -95,7 +95,7 @@ export function Contact() {
                       : 'text-bone-300 hover:text-bone-50'
                   }`}
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Icon name="estrella" variant={formData.type === 'solicitud' ? 'Dark' : 'Gold'} className="w-3.5 h-3.5" />
                   <span>Solicitar Servicio</span>
                 </button>
                 <button
@@ -107,7 +107,7 @@ export function Contact() {
                       : 'text-bone-300 hover:text-bone-50'
                   }`}
                 >
-                  <MessageSquare className="w-3.5 h-3.5" />
+                  <Icon name="correo" variant={formData.type === 'buzon' ? 'Dark' : 'Blue'} className="w-3.5 h-3.5" />
                   <span>Buzón de Quejas y Sugerencias</span>
                 </button>
               </div>
@@ -115,7 +115,7 @@ export function Contact() {
               {submitted ? (
                 <div className="py-12 text-center flex flex-col items-center justify-center">
                   <div className="w-16 h-16 rounded-full bg-teal-400/20 text-teal-300 flex items-center justify-center mb-4">
-                    <CheckCircle2 className="w-8 h-8" />
+                    <Icon name="check" variant="Blue" className="w-8 h-8" />
                   </div>
                   <h3 className="text-xl font-display font-bold text-bone-50 mb-2">
                     ¡Mensaje recibido con éxito!
@@ -204,7 +204,7 @@ export function Contact() {
                     variant="primary"
                     size="lg"
                     className="w-full mt-4"
-                    icon={<Send className="w-4 h-4 text-navy-950" />}
+                    icon={<Icon name="flecha-derecha" variant="Dark" className="w-4 h-4" />}
                   >
                     {formData.type === 'solicitud' ? 'Enviar Solicitud de Cotización' : 'Enviar Sugerencia al Buzón'}
                   </Button>
@@ -220,33 +220,33 @@ export function Contact() {
                 Atención Corporativa Directa
               </h3>
               <ul className="space-y-4 text-sm text-bone-300">
-                <li className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
+                <li className="flex items-start gap-3 group">
+                  <Icon name="ubicacion" variant="Gold" hoverVariant="Blue" className="w-5 h-5 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-bone-100 font-medium">Ubicación</strong>
                     <span>{CONTACT_INFO.address}</span>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
+                <li className="flex items-start gap-3 group">
+                  <Icon name="telefono" variant="Gold" hoverVariant="Blue" className="w-5 h-5 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-bone-100 font-medium">Teléfono</strong>
-                    <a href={`tel:${CONTACT_INFO.phone}`} className="hover:text-bone-50 transition-colors">
+                    <a href={`tel:${CONTACT_INFO.phone}`} className="hover:text-gold-300 transition-colors">
                       {CONTACT_INFO.phoneDisplay}
                     </a>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
+                <li className="flex items-start gap-3 group">
+                  <Icon name="correo" variant="Gold" hoverVariant="Blue" className="w-5 h-5 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-bone-100 font-medium">Correo Electrónico</strong>
-                    <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-bone-50 transition-colors">
+                    <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-gold-300 transition-colors">
                       {CONTACT_INFO.email}
                     </a>
                   </div>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
+                <li className="flex items-start gap-3 group">
+                  <Icon name="horario" variant="Gold" hoverVariant="Blue" className="w-5 h-5 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-bone-100 font-medium">Horario de Atención</strong>
                     <span>{CONTACT_INFO.schedule}</span>
@@ -262,8 +262,13 @@ export function Contact() {
                   rel="noopener noreferrer"
                   className="block w-full"
                 >
-                  <Button variant="secondary" size="md" className="w-full text-xs">
-                    💬 Contactar por WhatsApp de Inmediato
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    className="w-full text-xs"
+                    icon={<Icon name="whatsapp" variant="Blue" className="w-4 h-4" />}
+                  >
+                    Contactar por WhatsApp de Inmediato
                   </Button>
                 </a>
               </div>

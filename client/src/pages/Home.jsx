@@ -1,24 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Code2,
-  ShieldAlert,
-  Rocket,
-  Brain,
-  GraduationCap,
-  Sparkles,
-  ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  Award,
-  Zap,
-  TrendingUp,
-} from 'lucide-react';
 import { SITE_CONFIG } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { Icon } from '@/components/ui/Icon';
 import { presets } from '@/styles/presets';
 import { cn } from '@/lib/cn';
 
@@ -29,7 +16,7 @@ export function Home() {
       category: 'Tecnología',
       description:
         'Desarrollo de aplicaciones web, móviles y empresariales cloud-native bajo estándares OWASP y CMMI Nivel 5.',
-      icon: <Code2 className="w-6 h-6 text-teal-400" />,
+      icon: <Icon name="fabrica-software" variant="Blue" hoverVariant="Gold" className="w-6 h-6" />,
       link: '/servicios?categoria=tecnologia',
       badge: 'CMMI DEV/5',
       featured: true,
@@ -40,7 +27,7 @@ export function Home() {
       category: 'Seguridad',
       description:
         'Pentesting web y móvil, simulaciones Red/Blue Team y auditorías de vulnerabilidades antes de que ataquen.',
-      icon: <ShieldAlert className="w-6 h-6 text-gold-400" />,
+      icon: <Icon name="jaqueo-etico" variant="Blue" hoverVariant="Gold" className="w-6 h-6" />,
       link: '/servicios?categoria=seguridad',
       badge: 'ISO 27001',
       featured: false,
@@ -51,7 +38,7 @@ export function Home() {
       category: 'Talento y Negocio',
       description:
         'Acompañamiento integral: prototipado rápido MVP, modelos de negocio, asesoría fiscal, registro de marca y capital.',
-      icon: <Rocket className="w-6 h-6 text-gold-300" />,
+      icon: <Icon name="incubadoras-itn" variant="Blue" hoverVariant="Gold" className="w-6 h-6" />,
       link: '/servicios?categoria=talento-negocio',
       badge: 'Startups & PyMEs',
       featured: false,
@@ -62,7 +49,7 @@ export function Home() {
       category: 'Talento y Negocio',
       description:
         'Pruebas psicométricas clínicas y empresariales, prevención de riesgos psicosociales NOM-035 y desarrollo directivo.',
-      icon: <Brain className="w-6 h-6 text-teal-300" />,
+      icon: <Icon name="evaluaciones-nom035" variant="Blue" hoverVariant="Gold" className="w-6 h-6" />,
       link: '/servicios?categoria=talento-negocio',
       badge: 'Normativa Oficial',
       featured: false,
@@ -73,7 +60,7 @@ export function Home() {
       category: 'Capacitación',
       description:
         'Preparación en normas ISO, marcos ágiles Scrum/PMI y Programación Neurolingüística para equipos de alto desempeño.',
-      icon: <GraduationCap className="w-6 h-6 text-bone-200" />,
+      icon: <Icon name="capacitacion-certificaciones" variant="Blue" hoverVariant="Gold" className="w-6 h-6" />,
       link: '/servicios?categoria=capacitacion',
       badge: 'ISO & Scrum',
       featured: false,
@@ -123,8 +110,8 @@ export function Home() {
                 variant="primary"
                 size="lg"
                 className="w-full text-base"
-                icon={<Sparkles className="w-4 h-4 text-navy-950" />}
-                iconRight={<ArrowRight className="w-4 h-4" />}
+                icon={<Icon name="estrella" variant="Dark" className="w-4 h-4" />}
+                iconRight={<Icon name="flecha-derecha" variant="Dark" className="w-4 h-4" />}
               >
                 Solicitar servicio
               </Button>
@@ -134,7 +121,7 @@ export function Home() {
                 variant="secondary"
                 size="lg"
                 className="w-full text-base"
-                iconRight={<ArrowUpRight className="w-4 h-4 text-teal-300" />}
+                iconRight={<Icon name="flecha-diagonal" variant="Blue" hoverVariant="Gold" className="w-4 h-4" />}
               >
                 Ver catálogo
               </Button>
@@ -212,7 +199,7 @@ export function Home() {
 
                   <div className="pt-4 border-t border-white/5 flex items-center text-xs md:text-sm font-semibold text-teal-300 group-hover:text-gold-300 transition-colors">
                     <span>Explorar especialidades</span>
-                    <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1" />
+                    <Icon name="flecha-derecha" variant="Blue" hoverVariant="Gold" className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1" />
                   </div>
                 </Card>
               </Link>
@@ -224,7 +211,7 @@ export function Home() {
               <Button
                 variant="secondary"
                 size="md"
-                iconRight={<ArrowRight className="w-4 h-4" />}
+                iconRight={<Icon name="flecha-derecha" variant="Blue" hoverVariant="Gold" className="w-4 h-4" />}
               >
                 Ver los 14 servicios oficiales en catálogo completo
               </Button>
@@ -240,7 +227,7 @@ export function Home() {
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="glass-gold p-8 md:p-12 rounded-3xl border-gold-400/40 relative overflow-hidden">
             <div className="max-w-3xl relative z-10">
-              <Badge variant="gold" icon={<Award className="w-3.5 h-3.5" />} className="mb-4">
+              <Badge variant="gold" icon={<Icon name="estrella" variant="Gold" className="w-3.5 h-3.5" />} className="mb-4">
                 Sistemas de Gestión de Calidad Oficial
               </Badge>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-bone-50 mb-4">
@@ -252,26 +239,26 @@ export function Home() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-bone-100 font-medium">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0" />
+                  <Icon name="cert-cmmi" variant="Gold" className="w-4 h-4 shrink-0" />
                   <span>CMMI DEV / 5 (Nivel 5 Ver. 1.3)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0" />
+                  <Icon name="cert-iso" variant="Gold" className="w-4 h-4 shrink-0" />
                   <span>ISO 9001:2015 Gestión de Calidad</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0" />
+                  <Icon name="cert-iso" variant="Gold" className="w-4 h-4 shrink-0" />
                   <span>ISO 27001 Seguridad de la Información</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0" />
+                  <Icon name="cert-scrum" variant="Gold" className="w-4 h-4 shrink-0" />
                   <span>Metodologías Ágiles SCRUM & PMI</span>
                 </div>
               </div>
 
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link to="/quienes-somos">
-                  <Button variant="primary" size="md">
+                  <Button variant="primary" size="md" iconRight={<Icon name="flecha-derecha" variant="Blue" className="w-4 h-4" />}>
                     Conocer nuestros 10 Principios y Valores
                   </Button>
                 </Link>

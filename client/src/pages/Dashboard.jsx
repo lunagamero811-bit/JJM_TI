@@ -1,26 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  BarChart3,
-  Users,
-  Eye,
-  Clock,
-  TrendingUp,
-  Globe,
-  Smartphone,
-  Laptop,
-  LogOut,
-  RefreshCw,
-  Shield,
-  ArrowUpRight,
-  Filter,
-  Inbox,
-  CheckCircle2,
-} from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { Icon } from '@/components/ui/Icon';
 import { presets } from '@/styles/presets';
+import { cn } from '@/lib/cn';
 import { API_BASE_URL } from '@/lib/constants';
 
 export function Dashboard() {
@@ -150,7 +135,7 @@ export function Dashboard() {
           <div className="flex items-center gap-3">
             {/* Filtro de Tiempo */}
             <div className="flex items-center gap-1.5 glass rounded-xl px-3 py-1.5 border border-white/10 text-xs">
-              <Filter className="w-3.5 h-3.5 text-gold-400" />
+              <Icon name="ui-calendario" variant="Blue" hoverVariant="Gold" className="w-3.5 h-3.5" />
               <select
                 value={days}
                 onChange={(e) => setDays(Number(e.target.value))}
@@ -165,36 +150,36 @@ export function Dashboard() {
             {/* Botón Refrescar */}
             <button
               onClick={() => loadDashboardData(localStorage.getItem('jjm_auth_token'), days)}
-              className="p-2 rounded-xl glass hover:border-teal-400/40 text-bone-300 hover:text-bone-50 transition-colors"
+              className="p-2 rounded-xl glass hover:border-teal-400/40 text-bone-300 hover:text-bone-50 transition-colors group"
               title="Actualizar datos"
             >
-              <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-teal-400' : ''}`} />
+              <Icon name="ui-refresh" variant="Blue" hoverVariant="Gold" className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
             </button>
 
             {/* Cerrar Sesión */}
-            <Button
-              variant="outline"
-              size="sm"
+            <button
+              type="button"
               onClick={handleLogout}
-              icon={<LogOut className="w-3.5 h-3.5" />}
-              className="text-xs text-red-300 border-red-400/30 hover:border-red-400 hover:bg-red-500/10"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass border border-white/10 text-xs font-mono text-bone-300 hover:text-gold-300 hover:border-gold-400/40 hover:bg-gold-400/10 transition-all select-none group"
+              title="Cerrar sesión administrativa"
             >
-              Cerrar sesión
-            </Button>
+              <Icon name="ui-logout" variant="Blue" hoverVariant="Gold" className="w-3.5 h-3.5" />
+              <span>Cerrar sesión</span>
+            </button>
           </div>
         </div>
 
-        {/* 1, 2, 3, 4: Cuadrícula Superior de 4 KPIs Clave */}
+        {/* 1, 2, 3, 4: Cuadrícula Superior de 4 KPIs Clave con Iconos Oficiales */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {/* 1. Visitas Totales */}
-          <Card variant="default" className="p-5">
+          <Card variant="default" className="p-5 group">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-mono text-bone-400 uppercase">1. Visitas Totales</span>
-              <div className="w-8 h-8 rounded-lg bg-teal-400/10 flex items-center justify-center text-teal-300">
-                <Eye className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-teal-400/10 flex items-center justify-center">
+                <Icon name="metricas-visitas" variant="Blue" hoverVariant="Gold" className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl md:text-3xl font-display font-bold text-bone-50">
+            <div className="text-2xl md:text-3xl font-display font-bold text-bone-50 group-hover:text-gold-300 transition-colors">
               {Number(data.totalVisits).toLocaleString('es-MX')}
             </div>
             <p className="text-[11px] text-teal-300 mt-1 font-mono flex items-center gap-1">
@@ -203,14 +188,14 @@ export function Dashboard() {
           </Card>
 
           {/* 2. Visitantes Únicos */}
-          <Card variant="default" className="p-5">
+          <Card variant="default" className="p-5 group">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-mono text-bone-400 uppercase">2. Visitantes Únicos</span>
-              <div className="w-8 h-8 rounded-lg bg-gold-400/10 flex items-center justify-center text-gold-300">
-                <Users className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-teal-400/10 flex items-center justify-center">
+                <Icon name="metricas-usuarios" variant="Blue" hoverVariant="Gold" className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl md:text-3xl font-display font-bold text-gold-300">
+            <div className="text-2xl md:text-3xl font-display font-bold text-bone-50 group-hover:text-gold-300 transition-colors">
               {Number(data.uniqueVisitors).toLocaleString('es-MX')}
             </div>
             <p className="text-[11px] text-bone-400 mt-1 font-mono">
@@ -219,14 +204,14 @@ export function Dashboard() {
           </Card>
 
           {/* 3. Tasa de Interacción / Engagement */}
-          <Card variant="default" className="p-5">
+          <Card variant="default" className="p-5 group">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-mono text-bone-400 uppercase">3. Interacción (&gt;1 pág)</span>
-              <div className="w-8 h-8 rounded-lg bg-teal-400/10 flex items-center justify-center text-teal-300">
-                <TrendingUp className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-teal-400/10 flex items-center justify-center">
+                <Icon name="metricas-interaccion" variant="Blue" hoverVariant="Gold" className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl md:text-3xl font-display font-bold text-teal-300">
+            <div className="text-2xl md:text-3xl font-display font-bold text-bone-50 group-hover:text-gold-300 transition-colors">
               {data.engagementRate}%
             </div>
             <p className="text-[11px] text-teal-300 mt-1 font-mono">
@@ -235,14 +220,14 @@ export function Dashboard() {
           </Card>
 
           {/* 4. Tiempo Medio de Estancia */}
-          <Card variant="default" className="p-5">
+          <Card variant="default" className="p-5 group">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-mono text-bone-400 uppercase">4. Tiempo Medio</span>
-              <div className="w-8 h-8 rounded-lg bg-gold-400/10 flex items-center justify-center text-gold-300">
-                <Clock className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-teal-400/10 flex items-center justify-center">
+                <Icon name="metricas-tiempo" variant="Blue" hoverVariant="Gold" className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl md:text-3xl font-display font-bold text-bone-50">
+            <div className="text-2xl md:text-3xl font-display font-bold text-bone-50 group-hover:text-gold-300 transition-colors">
               {minutes}m {seconds}s
             </div>
             <p className="text-[11px] text-bone-400 mt-1 font-mono">
@@ -257,7 +242,7 @@ export function Dashboard() {
           <Card variant="default" className="p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-display font-bold text-base text-bone-50 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-teal-300" />
+                <Icon name="metricas-interaccion" variant="Blue" className="w-4 h-4" />
                 <span>Fuentes de Tráfico</span>
               </h3>
               <Badge variant="teal">Orígenes</Badge>
@@ -288,7 +273,7 @@ export function Dashboard() {
           <Card variant="default" className="p-6 lg:col-span-2">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-display font-bold text-base text-bone-50 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-gold-400" />
+                <Icon name="metricas-paginas" variant="Blue" hoverVariant="Gold" className="w-4 h-4" />
                 <span>Subpáginas de Mayor Rendimiento</span>
               </h3>
               <Badge variant="gold">Top 6</Badge>
@@ -328,15 +313,15 @@ export function Dashboard() {
           <Card variant="default" className="p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-display font-bold text-base text-bone-50 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-gold-400" />
+                <Icon name="metricas-mapa" variant="Blue" hoverVariant="Gold" className="w-4 h-4" />
                 <span>Ubicación Geográfica Principal</span>
               </h3>
-              <Badge variant="outline">México</Badge>
+              <Badge variant="teal">México</Badge>
             </div>
             <div className="space-y-3">
               {data.geoDistribution.map((geo, idx) => (
                 <div key={idx} className="flex items-center justify-between text-xs py-1 border-b border-white/5 last:border-none">
-                  <span className="text-bone-200">{geo.location}</span>
+                  <span className="text-bone-200">{(geo.location || '').replace(/MÃ©xico/g, 'México')}</span>
                   <span className="font-mono text-teal-300">{Number(geo.count).toLocaleString('es-MX')} visitas</span>
                 </div>
               ))}
@@ -347,26 +332,26 @@ export function Dashboard() {
           <Card variant="default" className="p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-display font-bold text-base text-bone-50 flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-teal-300" />
+                <Icon name="metricas-dispositivos" variant="Blue" className="w-4 h-4" />
                 <span>Dispositivos de Acceso</span>
               </h3>
               <Badge variant="teal">Preferencias</Badge>
             </div>
             <div className="grid grid-cols-3 gap-3 text-center pt-2">
-              <div className="glass p-3 rounded-xl border border-white/10">
-                <Smartphone className="w-5 h-5 mx-auto text-teal-300 mb-1" />
+              <div className="glass p-3 rounded-xl border border-white/10 hover:border-gold-400/40 transition-colors group cursor-default">
+                <Icon name="dispositivo-movil" variant="Blue" hoverVariant="Gold" className="w-5 h-5 mx-auto mb-1" />
                 <div className="text-xs font-mono text-bone-400">Móvil</div>
-                <div className="text-lg font-bold font-display text-bone-50 mt-1">58%</div>
+                <div className="text-lg font-bold font-display text-bone-50 group-hover:text-gold-300 transition-colors mt-1">58%</div>
               </div>
-              <div className="glass p-3 rounded-xl border border-white/10">
-                <Laptop className="w-5 h-5 mx-auto text-gold-400 mb-1" />
+              <div className="glass p-3 rounded-xl border border-white/10 hover:border-gold-400/40 transition-colors group cursor-default">
+                <Icon name="dispositivo-escritorio" variant="Blue" hoverVariant="Gold" className="w-5 h-5 mx-auto mb-1" />
                 <div className="text-xs font-mono text-bone-400">Escritorio</div>
-                <div className="text-lg font-bold font-display text-bone-50 mt-1">38%</div>
+                <div className="text-lg font-bold font-display text-bone-50 group-hover:text-gold-300 transition-colors mt-1">38%</div>
               </div>
-              <div className="glass p-3 rounded-xl border border-white/10">
-                <Laptop className="w-5 h-5 mx-auto text-bone-400 mb-1" />
+              <div className="glass p-3 rounded-xl border border-white/10 hover:border-gold-400/40 transition-colors group cursor-default">
+                <Icon name="dispositivo-tablet" variant="Blue" hoverVariant="Gold" className="w-5 h-5 mx-auto mb-1" />
                 <div className="text-xs font-mono text-bone-400">Tablet</div>
-                <div className="text-lg font-bold font-display text-bone-50 mt-1">4%</div>
+                <div className="text-lg font-bold font-display text-bone-50 group-hover:text-gold-300 transition-colors mt-1">4%</div>
               </div>
             </div>
           </Card>
@@ -376,7 +361,7 @@ export function Dashboard() {
         <Card variant="featured" className="p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Inbox className="w-5 h-5 text-gold-400" />
+              <Icon name="correo" variant="Blue" hoverVariant="Gold" className="w-5 h-5" />
               <h3 className="font-display font-bold text-base text-bone-50">
                 Solicitudes de Servicio y Prospectos Recientes
               </h3>
