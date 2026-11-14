@@ -19,33 +19,37 @@ export default {
     extend: {
       colors: {
         navy: {
-          950: '#011E2C',
-          900: '#012634',
-          850: '#013041',
-          800: '#07444C',
-          700: '#0A5F68',
-          600: '#16305A',
+          950: '#0A1020', // Fuerte oficial (Fondo base plataforma)
+          900: '#101B2E', // Superficie profunda
+          850: '#16253D', // Contenedores
+          800: '#25395D', // Intermedio oficial (Navy corporativo)
+          700: '#3D547D', // Realce intermedio
+          600: '#6A7C93', // Muted oficial (Navy slate)
+          400: '#94B0CD', // Claro oficial (Azul hielo)
         },
         teal: {
-          300: '#5EEAD4',
-          400: '#2DD4BF',
-          500: '#12A8A0',
-          600: '#0B7F86',
-          700: '#0A5F68',
+          900: '#102D31', // Fuerte oficial (Petróleo oscuro)
+          700: '#1B4D55',
+          600: '#246771', // Intermedio oficial (Teal corporativo)
+          500: '#3A838E',
+          400: '#718C88', // Muted oficial (Teal mineral)
+          300: '#7FAAA2', // Claro oficial (Teal luminoso)
+          200: '#A8C7C1',
         },
         gold: {
-          200: '#FBF0D1',
-          300: '#F8D879',
-          400: '#E6C068',
-          500: '#D4A93C',
-          600: '#B38A2A',
+          600: '#966D36', // Fuerte oficial (Dorado ocre profundo)
+          500: '#AF842D',
+          400: '#C89A39', // Intermedio oficial (Dorado corporativo para botones CTA)
+          300: '#C7B69C', // Muted oficial (Champagne cálido)
+          200: '#EAD8AE', // Claro oficial (Dorado claro luminoso)
+          100: '#F5ECDA',
         },
         bone: {
-          50: '#FAF8F3',
+          50: '#FAF8F3', // Blanco hueso principal
           100: '#F9F6F3',
-          200: '#E9E3D5',
-          300: '#CFC7B5',
-          400: '#A39C8C',
+          200: '#EAD8AE', // Claro oficial
+          300: '#C7B69C', // Muted oficial
+          400: '#6A7C93', // Slate neutro oficial para metadatos y placeholders
         },
       },
       fontFamily: {
@@ -54,12 +58,12 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'glow-gold': '0 0 25px -5px rgba(248,216,121,0.3), 0 0 10px rgba(230,192,104,0.2)',
-        'glow-teal': '0 0 25px -5px rgba(45,212,191,0.3), 0 0 10px rgba(45,212,191,0.2)',
+        'glow-gold': '0 0 25px -5px rgba(200,154,57,0.35), 0 0 10px rgba(150,109,54,0.2)',
+        'glow-teal': '0 0 25px -5px rgba(36,103,113,0.35), 0 0 10px rgba(16,45,49,0.2)',
       },
       backgroundImage: {
-        'gradient-brand': 'linear-gradient(135deg, #2DD4BF 0%, #E6C068 100%)',
-        'gradient-text': 'linear-gradient(90deg, #FBF0D1 0%, #F8D879 45%, #2DD4BF 100%)',
+        'gradient-brand': 'linear-gradient(135deg, #246771 0%, #C89A39 100%)',
+        'gradient-text': 'linear-gradient(90deg, #EAD8AE 0%, #C89A39 45%, #7FAAA2 100%)',
       },
       keyframes: {
         'fade-up': {

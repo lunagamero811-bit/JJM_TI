@@ -21,6 +21,50 @@
   }
 }
 
+/* ========================================================
+   REGLAS GLOBALES DE ALTA PRIORIDAD
+   ======================================================== */
+
+/* Ocultar botón nativo oscuro de Microsoft Edge/Chromium para revelar contraseñas */
+::-ms-reveal {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+::-ms-clear {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+input::-ms-reveal {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+input::-ms-clear {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+input[type="password"]::-ms-reveal {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+input[type="password"]::-ms-clear {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+
+
 @layer components {
   /* Efecto Glassmorphism Satinado JJM */
   .glass {
@@ -38,7 +82,7 @@
   .glass-gold {
     @apply relative rounded-2xl border border-gold-400/30 bg-navy-900/70
            backdrop-blur-xl backdrop-saturate-150
-           shadow-[0_0_30px_-5px_rgba(248,216,121,0.2),inset_0_1px_0_0_rgba(248,216,121,0.3)];
+           shadow-[0_0_30px_-5px_rgba(200,154,57,0.2),inset_0_1px_0_0_rgba(200,154,57,0.3)];
   }
 
   .glass-nav {
@@ -52,8 +96,8 @@
 
   /* Pistas de circuitos de fondo sutiles */
   .circuit-grid {
-    background-image: radial-gradient(rgba(248, 216, 121, 0.08) 1px, transparent 1px),
-      radial-gradient(rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(200, 154, 57, 0.08) 1px, transparent 1px),
+      radial-gradient(rgba(36, 103, 113, 0.06) 1px, transparent 1px);
     background-size: 32px 32px;
     background-position: 0 0, 16px 16px;
   }
@@ -64,6 +108,6 @@
   .glass,
   .glass-gold,
   .glass-nav {
-    background: rgba(1, 38, 52, 0.95) !important;
+    background: rgba(10, 16, 32, 0.95) !important;
   }
 }
