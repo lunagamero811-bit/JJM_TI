@@ -145,6 +145,10 @@ export function Footer() {
             <Link to="/contacto" className="hover:text-bone-200 transition-colors">
               Buzón de sugerencias
             </Link>
+            <span>&bull;</span>
+            <Link to="/acceso" className="hover:text-gold-300 transition-colors flex items-center gap-1">
+              <span>Panel Métricas</span>
+            </Link>
           </div>
         </div>
       </div>

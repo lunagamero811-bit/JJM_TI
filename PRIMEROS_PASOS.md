@@ -41,7 +41,38 @@ dev.bat
 
 ---
 
-## 3. Estructura del Proyecto
+## 3. Base de Datos y Acceso al Panel de Métricas
+
+### A. Base de Datos (`jjm_ti_db` en XAMPP / MariaDB)
+1. Abre phpMyAdmin o tu cliente MySQL (puerto 3306).
+2. Crea la base de datos `jjm_ti_db`:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS jjm_ti_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+3. Ejecutar las migraciones independientes (1 por tabla):
+   - **Opción A (Recomendada en 1 clic):** Ejecuta `migrate.bat` (o `npm run migrate --prefix server`). Esto procesará las 9 tablas una a una en orden de dependencias y cargará las semillas sin saturar MySQL.
+   - **Opción B (Manual en phpMyAdmin):** Importa los archivos uno por uno desde `server/database/migrations/`:
+     1. `001_create_roles_table.sql`
+     2. `002_create_users_table.sql`
+     3. `003_create_service_categories_table.sql`
+     4. `004_create_services_table.sql`
+     5. `005_create_service_features_table.sql`
+     6. `006_create_contact_messages_table.sql`
+     7. `007_create_posts_table.sql`
+     8. `008_create_social_posts_table.sql`
+     9. `009_create_page_views_table.sql`
+     *(Y luego las semillas en `server/database/seeds/`).*
+
+### B. Acceso al Panel Privado de Métricas (Requerimiento de Pestañas.docx)
+El sistema incluye inicio de sesión básico para administradores y el panel ejecutivo en una sola pantalla consolidando los 7 requerimientos oficiales:
+- **Ruta de Acceso:** [http://localhost:5173/acceso](http://localhost:5173/acceso)
+- **Correo:** `admin@jjm.com.mx`
+- **Contraseña:** `Admin123!*`
+*(Dentro de la pantalla de login hay un botón para autocompletar estas credenciales en un clic).*
+
+---
+
+## 4. Estructura del Proyecto
 
 El repositorio está dividido en dos proyectos independientes:
 

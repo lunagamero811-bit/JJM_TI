@@ -44,7 +44,7 @@ export function Publications() {
 
           {/* Acceso Privado al Panel de Métricas */}
           <div className="shrink-0">
-            <Link to="/contacto">
+            <Link to="/acceso">
               <Button
                 variant="secondary"
                 size="sm"
@@ -111,3 +111,5 @@ export function Publications() {
     </div>
   );
 }
+
+export default Publications;
