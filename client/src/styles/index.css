@@ -1,0 +1,69 @@
+@import '@fontsource/sora/400.css';
+@import '@fontsource/sora/600.css';
+@import '@fontsource/sora/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-navy-950 text-bone-50 antialiased selection:bg-gold-400 selection:text-navy-950;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden font-sans bg-navy-950;
+  }
+}
+
+@layer components {
+  /* Efecto Glassmorphism Satinado JJM */
+  .glass {
+    @apply relative rounded-2xl border border-white/10 bg-navy-900/60
+           backdrop-blur-xl backdrop-saturate-150
+           shadow-[0_8px_32px_-8px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.08)];
+  }
+
+  .glass::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 rounded-[inherit];
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 35%);
+  }
+
+  .glass-gold {
+    @apply relative rounded-2xl border border-gold-400/30 bg-navy-900/70
+           backdrop-blur-xl backdrop-saturate-150
+           shadow-[0_0_30px_-5px_rgba(248,216,121,0.2),inset_0_1px_0_0_rgba(248,216,121,0.3)];
+  }
+
+  .glass-nav {
+    @apply bg-navy-950/80 backdrop-blur-2xl border-b border-white/10;
+  }
+
+  /* Gradiente de texto de marca */
+  .text-gradient-brand {
+    @apply bg-gradient-text bg-clip-text text-transparent;
+  }
+
+  /* Pistas de circuitos de fondo sutiles */
+  .circuit-grid {
+    background-image: radial-gradient(rgba(248, 216, 121, 0.08) 1px, transparent 1px),
+      radial-gradient(rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+  }
+}
+
+/* Fallback para navegadores sin soporte de backdrop-filter */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-gold,
+  .glass-nav {
+    background: rgba(1, 38, 52, 0.95) !important;
+  }
+}
