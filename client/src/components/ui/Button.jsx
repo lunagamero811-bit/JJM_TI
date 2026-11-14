@@ -27,7 +27,7 @@ export function Button({
 
   return (
     <Component
-      className={cn(presets.button.base, variantClass, sizeClass, className)}
+      className={cn(presets.button.base, variantClass, sizeClass, 'group', className)}
       disabled={disabled || isLoading}
       {...props}
     >

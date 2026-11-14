@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
  * Cumple con altura táctil mínima de 44px y tipografía anti-zoom para iOS (text-base).
  */
 export const Input = React.forwardRef(function Input(
-  { label, error, helper, icon, className, id, ...props },
+  { label, error, helper, icon, iconRight, className, id, ...props },
   ref
 ) {
   const inputId = id || props.name;
@@ -31,11 +31,17 @@ export const Input = React.forwardRef(function Input(
           className={cn(
             presets.form.input,
             icon && 'pl-11',
+            iconRight && 'pr-11',
             error && 'border-red-400/60 focus:border-red-400 focus:ring-red-400/20',
             className
           )}
           {...props}
         />
+        {iconRight && (
+          <div className="absolute right-3.5 flex items-center shrink-0">
+            {iconRight}
+          </div>
+        )}
       </div>
       {error && <p className={presets.form.error}>{error}</p>}
       {helper && !error && <p className={presets.form.helper}>{helper}</p>}
