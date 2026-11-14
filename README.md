@@ -4,6 +4,13 @@
 
 Plataforma web integral para **JJM Tecnologías Innovadoras**: soluciones digitales, consultoría de alto nivel, certificaciones y desarrollo de talento para empresas y emprendedores.
 
+---
+
+> 📖 **¿Eres un desarrollador nuevo en el proyecto?**  
+> Consulta la guía detallada de [**PRIMEROS_PASOS.md**](PRIMEROS_PASOS.md) para conocer la arquitectura, estándares de código, formato de commits y flujo de trabajo.
+
+---
+
 ## Inicio Rápido (Windows)
 
 Para cualquier desarrollador que clone el repositorio:
@@ -26,6 +33,7 @@ Para cualquier desarrollador que clone el repositorio:
 - `server/`: Backend API REST en Node.js 20 LTS + Express 5.x + MySQL / MariaDB (MVC por capas).
 - `setup.bat`: Script de inicialización e instalación automatizada en un clic.
 - `dev.bat`: Lanzador dual de desarrollo local para frontend y backend.
+- `PRIMEROS_PASOS.md`: Manual de onboarding y buenas prácticas para nuevos desarrolladores.
 
 ## Requisitos de Entorno
 
