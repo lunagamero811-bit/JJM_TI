@@ -1,0 +1,66 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: jjm_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-jjm_root_secret}
+      MYSQL_DATABASE: ${DB_NAME:-jjm_ti_db}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - jjm_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD:-jjm_root_secret}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - jjm_network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: jjm_server
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: ${PORT:-3000}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:8080}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-jjm_root_secret}
+      DB_NAME: ${DB_NAME:-jjm_ti_db}
+      JWT_SECRET: ${JWT_SECRET:-jjm_tecnologias_innovadoras_secret_key_2026_super_secure}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+    ports:
+      - "${SERVER_PORT:-3000}:3000"
+    networks:
+      - jjm_network
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api/v1}
+    container_name: jjm_client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "${CLIENT_PORT:-8080}:80"
+    networks:
+      - jjm_network
+
+volumes:
+  jjm_mysql_data:
+
+networks:
+  jjm_network:
+    driver: bridge
